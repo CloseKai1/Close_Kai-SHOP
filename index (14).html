@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Close_Kai SHOP | Выкуп товаров</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.5; }
+        :root {
+            --bg-primary: #0a0a0a; --bg-secondary: #111111; --bg-card: rgba(18,18,18,0.96);
+            --border: #2a2a2a; --red: #e11d2c; --red-dark: #9b1c28;
+            --red-glow: rgba(225,29,44,0.15); --text-muted: #888; --green: #2ecc71; --blue: #2196f3;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .header { background: rgba(10,10,10,0.98); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { height: 45px; width: auto; border-radius: 12px; }
+        .logo h1 { font-size: 1.6rem; font-weight: 700; background: linear-gradient(135deg, #fff 30%, var(--red) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo p { font-size: 0.7rem; color: var(--text-muted); }
+        .btn { padding: 10px 24px; border-radius: 60px !important; font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: 0.25s; border: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--red-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: white; }
+        .btn-outline:hover { border-color: var(--red); color: var(--red); }
+        .btn-small { padding: 6px 14px; font-size: 0.75rem; background: transparent; border: 1px solid var(--border); border-radius: 60px; color: var(--text-muted); cursor: pointer; }
+        .btn-small:hover { border-color: var(--red); color: var(--red); }
+        .btn-add { background: rgba(225,29,44,0.08); border: 1px dashed var(--red); padding: 10px; border-radius: 60px; color: var(--red); width: 100%; margin: 10px 0; cursor: pointer; }
+        .btn-add:hover { background: rgba(225,29,44,0.15); }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .nav-btn { background: transparent; border: none; padding: 8px 20px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); border-radius: 60px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+        .nav-btn.active, .nav-btn:hover { background: var(--bg-secondary); color: var(--red); }
+        .section { display: none; animation: fadeIn 0.3s; }
+        .section.active-section { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .card, .order-card, .product-card { background: var(--bg-card); border-radius: 24px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); transition: 0.2s; }
+        .product-card:hover, .order-card:hover { border-color: var(--red); transform: translateY(-3px); }
+        .product-actions { display: flex; gap: 10px; margin-top: 12px; }
+        .product-actions .btn { flex: 1; justify-content: center; }
+        .hero { background: linear-gradient(135deg, rgba(225,29,44,0.05), rgba(0,0,0,0.6)); border-radius: 28px; padding: 48px 40px; text-align: center; margin-bottom: 32px; }
+        .hero h1 { font-size: 2.8rem; font-weight: 700; background: linear-gradient(135deg, #fff, var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 16px; }
+        .hero p { font-size: 1rem; color: var(--text-muted); margin-bottom: 24px; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 32px; }
+        .feature { background: rgba(18,18,18,0.8); border-radius: 20px; padding: 24px; text-align: center; border: 1px solid var(--border); }
+        .feature i { font-size: 2rem; color: var(--red); margin-bottom: 12px; }
+        .feature h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .feature p { font-size: 0.8rem; color: var(--text-muted); }
+        .rates-bar { display: flex; gap: 12px; align-items: center; }
+        .rate-badge { background: rgba(225,29,44,0.12); padding: 6px 14px; border-radius: 60px; border: 1px solid rgba(225,29,44,0.3); display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+        .rate-value { font-weight: 700; color: white; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+        .form-group label i { margin-right: 6px; color: var(--red); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        input, textarea, select { width: 100%; background: #1a1a1a; border: 1px solid var(--border); padding: 12px 16px; border-radius: 16px; color: white; font-size: 0.9rem; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--red); }
+        .product-item { background: rgba(26,26,26,0.5); border-radius: 20px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+        .product-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--red); font-weight: 500; }
+        .remove-product { background: none; border: none; color: #ff5555; cursor: pointer; }
+        .radio-group { display: flex; gap: 20px; flex-wrap: wrap; }
+        .radio-group label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .radio-group input { width: auto; margin: 0; }
+        .chat-layout { display: flex; gap: 20px; flex-wrap: wrap; }
+        .chat-users-list { width: 320px; background: var(--bg-card); border-radius: 24px; border: 1px solid var(--border); overflow: hidden; }
+        .chat-users-header { padding: 16px; border-bottom: 1px solid var(--border); font-weight: 600; background: rgba(0,0,0,0.3); }
+        .chat-user-item { padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: 0.2s; }
+        .chat-user-item:hover { background: rgba(225,29,44,0.1); }
+        .chat-user-item.active { background: rgba(225,29,44,0.2); border-left: 3px solid var(--red); }
+        .chat-user-name { font-weight: 500; }
+        .chat-user-phone { font-size: 0.7rem; color: var(--text-muted); }
+        .chat-messages-area { flex: 1; background: var(--bg-card); border-radius: 24px; border: 1px solid var(--border); display: flex; flex-direction: column; }
+        .chat-messages-header { padding: 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+        .chat-messages-list { flex: 1; padding: 16px; overflow-y: auto; max-height: 450px; }
+        .chat-message { margin-bottom: 16px; }
+        .message-meta { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.7rem; color: var(--text-muted); flex-wrap: wrap; gap: 8px; }
+        .message-sender { color: var(--red); font-weight: 600; }
+        .message-role { background: rgba(225,29,44,0.2); padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; }
+        .message-text { background: rgba(255,255,255,0.05); padding: 10px 14px; border-radius: 18px; display: inline-block; max-width: 80%; word-wrap: break-word; }
+        .message-image { max-width: 200px; max-height: 200px; border-radius: 12px; margin-top: 8px; cursor: pointer; }
+        .chat-input-area { display: flex; gap: 12px; padding: 16px; border-top: 1px solid var(--border); }
+        .chat-input-area input { flex: 1; margin-bottom: 0; }
+        .file-label { background: rgba(225,29,44,0.1); border: 1px solid var(--border); padding: 12px 16px; border-radius: 60px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .file-label:hover { border-color: var(--red); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .product-image { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; background: #1a1a1a; margin-bottom: 12px; }
+        .product-images-multi { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .product-images-multi img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; cursor: pointer; }
+        .product-price { color: var(--red); font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+        .product-stock { font-size: 0.75rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .in-stock { color: var(--green); }
+        .out-stock { color: #ff5555; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-card); border-radius: 28px; padding: 28px; max-width: 600px; width: 90%; border: 1px solid var(--red); }
+        .image-preview-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .image-preview-item { position: relative; display: inline-block; }
+        .image-preview-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+        .remove-image-btn { position: absolute; top: -8px; right: -8px; background: var(--red); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border); }
+        .role-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; margin-left: 8px; }
+        .role-superadmin { background: #9b1c28; }
+        .role-admin { background: #e11d2c; }
+        .role-accountant { background: #4caf50; }
+        .role-manager { background: #ff9800; }
+        .role-moderator { background: #2196f3; }
+        .incoming-message { background: rgba(225,29,44,0.1); border-left: 3px solid var(--red); margin-bottom: 8px; padding: 8px; border-radius: 8px; }
+        .payment-card { background: linear-gradient(135deg, #1a1a1a, #0d0d0d); border-radius: 20px; padding: 20px; text-align: center; margin-top: 20px; }
+        .payment-card-number { font-size: 1.3rem; font-weight: 700; letter-spacing: 2px; background: #0a0a0a; padding: 10px; border-radius: 12px; font-family: monospace; }
+        .edit-rekv { background: #1a1a1a; border-radius: 16px; padding: 15px; margin-top: 15px; }
+        .role-info-card { background: rgba(26,26,26,0.6); border-radius: 16px; padding: 15px; margin-bottom: 12px; border-left: 3px solid var(--red); }
+        footer { margin-top: 50px; padding: 24px; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.75rem; }
+        @media (max-width: 700px) { .form-row { grid-template-columns: 1fr; } .hero h1 { font-size: 1.8rem; } .hero { padding: 32px 24px; } .chat-layout { flex-direction: column; } .chat-users-list { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Crect width='200' height='60' fill='%23e11d2c' rx='12'/%3E%3Ctext x='20' y='38' font-family='Arial' font-size='22' fill='white' font-weight='bold'%3EClose_Kai%3C/text%3E%3Ctext x='120' y='38' font-family='Arial' font-size='18' fill='%23ffffff'%3ESHOP%3C/text%3E%3C/svg%3E" alt="Close_Kai SHOP Logo">
+            <div>
+                <h1>Close_Kai SHOP</h1>
+                <p>выкуп товаров</p>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="rates-bar">
+                <div class="rate-badge"><i class="fas fa-dollar-sign"></i> $ <span id="usdRate">81.14</span> ₽</div>
+                <div class="rate-badge"><i class="fas fa-yen-sign"></i> ¥ <span id="cnyRate">11.73</span> ₽</div>
+            </div>
+            <div class="btn btn-small" id="cartBtn" style="background: var(--red); color: white;"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></div>
+            <div id="authBlock"><button class="btn btn-primary" id="openLoginBtn"><i class="fas fa-sign-in-alt"></i> Войти</button></div>
+            <div id="userBlock" style="display: none;"><div style="display: flex; align-items: center; gap: 12px; background: var(--bg-secondary); padding: 6px 16px; border-radius: 60px;"><i class="fas fa-user-circle"></i><span id="userPhone"></span><span id="userRole"></span><button class="btn-small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button></div></div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="loginModal" class="modal"><div class="modal-content"><h3 style="margin-bottom:20px;">Вход / Регистрация</h3><input type="text" id="loginPhone" placeholder="Номер телефона"><input type="password" id="loginPassword" placeholder="Пароль"><button class="btn-primary" id="doLoginBtn" style="width:100%;">Войти</button><button class="btn-outline" id="showRegisterBtn" style="width:100%; margin-top:10px;">Зарегистрироваться</button><div id="loginError" style="margin-top:10px;color:var(--red);text-align:center;"></div></div></div>
+    <div id="cartModal" class="modal"><div class="modal-content" style="max-width:600px;"><div style="display:flex;justify-content:space-between;margin-bottom:20px;"><h3>Корзина</h3><span class="close-cart" style="font-size:1.5rem;cursor:pointer;">&times;</span></div><div id="cartItems"></div><div id="cartTotal" style="text-align:right;margin:15px 0;"></div><button class="btn-primary" id="checkoutBtn" style="width:100%;">Оформить заказ</button></div></div>
+    <div id="checkoutModal" class="modal"><div class="modal-content"><h3>Оформление заказа</h3><input type="text" id="checkoutFio" placeholder="ФИО *"><input type="tel" id="checkoutPhone" placeholder="Телефон *"><input type="text" id="checkoutCity" placeholder="Город *"><input type="text" id="checkoutAddress" placeholder="Адрес *"><input type="text" id="checkoutTg" placeholder="Telegram"><input type="password" id="checkoutPassword" placeholder="Пароль"><button class="btn-primary" id="submitOrderBtn" style="width:100%;">Подтвердить</button></div></div>
+    
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom:20px;">💳 Оплата заказа</h3>
+            <div class="payment-card">
+                <p><i class="fas fa-credit-card"></i> Реквизиты для оплаты:</p>
+                <div class="payment-card-number" id="paymentCardNumber">2200 3005 8910 3322</div>
+                <p style="margin-top:10px;" id="paymentBank">Райффайзен Банк</p>
+                <p style="font-size:0.8rem; margin-top:5px;" id="paymentRecipient">Получатель: ИП Демидов</p>
+                <div style="margin-top:15px;">
+                    <button class="btn-primary" id="copyCardBtn" style="width:100%; margin-bottom:10px;"><i class="fas fa-copy"></i> Скопировать номер карты</button>
+                    <button class="btn-primary" id="confirmPaymentBtn" style="width:100%; background: var(--green);"><i class="fas fa-check-circle"></i> Оплачено</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <h3>Добавить товар</h3>
+            <input type="text" id="productName" placeholder="Название *">
+            <input type="text" id="productSize" placeholder="Размер">
+            <div class="form-group">
+                <label><i class="fas fa-images"></i> Фото товара (можно несколько)</label>
+                <input type="file" id="productImagesInput" accept="image/*" multiple style="padding: 8px;">
+                <div id="productImagesPreview" class="image-preview-list"></div>
+            </div>
+            <input type="number" id="productPrice" placeholder="Цена ₽ *">
+            <div class="form-row">
+                <select id="productStatus"><option value="in_stock">В наличии</option><option value="out_stock">Нет в наличии</option></select>
+                <input type="number" id="productQuantity" placeholder="Кол-во" value="1">
+            </div>
+            <button class="btn-primary" id="saveProductBtn" style="width:100%;">Сохранить</button>
+            <button class="btn-outline" id="cancelProductBtn" style="width:100%;margin-top:10px;">Отмена</button>
+        </div>
+    </div>
+
+    <div id="editProductModal" class="modal">
+        <div class="modal-content">
+            <h3>Редактировать товар</h3>
+            <input type="text" id="editProductName" placeholder="Название">
+            <input type="text" id="editProductSize" placeholder="Размер">
+            <input type="number" id="editProductPrice" placeholder="Цена ₽">
+            <div class="form-row">
+                <select id="editProductStatus"><option value="in_stock">В наличии</option><option value="out_stock">Нет в наличии</option></select>
+                <input type="number" id="editProductQuantity" placeholder="Кол-во">
+            </div>
+            <button class="btn-primary" id="updateProductBtn" style="width:100%;">Сохранить изменения</button>
+            <button class="btn-outline" id="cancelEditProductBtn" style="width:100%;margin-top:10px;">Отмена</button>
+        </div>
+    </div>
+
+    <div id="editRekvModal" class="modal">
+        <div class="modal-content">
+            <h3>✏️ Редактировать реквизиты</h3>
+            <div class="form-group"><label>Номер карты</label><input type="text" id="rekvCardNumber" placeholder="Номер карты"></div>
+            <div class="form-group"><label>Банк</label><input type="text" id="rekvBank" placeholder="Банк"></div>
+            <div class="form-group"><label>Получатель</label><input type="text" id="rekvRecipient" placeholder="Получатель"></div>
+            <button class="btn-primary" id="saveRekvBtn" style="width:100%;">Сохранить изменения</button>
+            <button class="btn-outline" id="cancelRekvBtn" style="width:100%;margin-top:10px;">Отмена</button>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <button class="nav-btn active" data-section="home"><i class="fas fa-home"></i> Главная</button>
+        <button class="nav-btn" data-section="catalog"><i class="fas fa-store"></i> Магазин</button>
+        <button class="nav-btn" data-section="new-order"><i class="fas fa-plus-circle"></i> Выкуп</button>
+        <button class="nav-btn" data-section="my-orders"><i class="fas fa-boxes"></i> Мои заказы</button>
+        <button class="nav-btn" data-section="chat"><i class="fas fa-comments"></i> Чат</button>
+        <button class="nav-btn" id="adminNavBtn" data-section="admin-panel" style="display:none;"><i class="fas fa-crown"></i> Админ-панель</button>
+    </div>
+
+    <div id="home" class="section active-section">
+        <div class="hero"><h1>Close_Kai SHOP</h1><p>Качественные товары с быстрой доставкой по всей России</p><div class="hero-buttons"><button class="btn btn-primary" id="goToCatalogBtn"><i class="fas fa-store"></i> В магазин</button><button class="btn btn-outline" id="heroOrderBtn"><i class="fas fa-shopping-cart"></i> Заказать выкуп</button><a href="https://t.me/closekaishop" target="_blank" class="btn btn-outline"><i class="fab fa-telegram"></i> Telegram</a></div></div>
+        <div class="features">
+            <div class="feature"><i class="fas fa-china-railway"></i><h3>Выкуп с любых площадок</h3><p>Taobao, 1688, Poizon, Weidian</p></div>
+            <div class="feature"><i class="fas fa-credit-card"></i><h3>Удобная оплата</h3><p>Карта, СБП</p></div>
+            <div class="feature"><i class="fas fa-shield-alt"></i><h3>Гарантия качества</h3><p>Проверка товаров перед отправкой</p></div>
+            <div class="feature"><i class="fas fa-headset"></i><h3>Поддержка 24/7</h3><p>Чат с менеджером всегда на связи</p></div>
+        </div>
+        <div class="card"><h3><i class="fas fa-store"></i> О магазине</h3><p style="margin-top:12px;">Close_Kai SHOP — ваш надежный помощник в покупке качественных товаров. Широкий ассортимент, проверка качества, быстрая доставка и круглосуточная поддержка.</p><a href="https://t.me/closekaishop" target="_blank" class="btn btn-outline" style="margin-top:16px;display:inline-flex;"><i class="fab fa-telegram"></i> Подписывайтесь на Telegram</a></div>
+    </div>
+
+    <div id="catalog" class="section"><div class="products-grid" id="productsGrid"></div><div id="adminAddBtn" style="text-align:center;margin-top:20px;display:none;"><button class="btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> Добавить товар</button></div></div>
+
+    <div id="new-order" class="section">
+        <div class="card"><h3 style="margin-bottom:20px;"><i class="fas fa-shopping-cart"></i> Заявка на выкуп</h3>
+            <div class="form-row"><input type="text" id="orderFio" placeholder="ФИО *"><input type="tel" id="orderPhone" placeholder="Телефон *"></div>
+            <div class="form-row"><input type="text" id="orderCity" placeholder="Город *"><input type="text" id="orderAddress" placeholder="Адрес *"></div>
+            <div class="form-row"><input type="text" id="orderTg" placeholder="Telegram"><input type="password" id="orderPassword" placeholder="Пароль для входа *"></div>
+            <div id="productsContainer"><div class="product-item" data-index="0"><div class="product-header"><span>Товар #1</span><button class="remove-product" onclick="removeProductItem(0)" style="display:none;">🗑</button></div><textarea class="product-link" rows="2" placeholder="Ссылка на товар *"></textarea><input class="product-size" placeholder="Размер"><input class="product-comment" placeholder="Комментарий"></div></div>
+            <button class="btn-add" id="addProductBtn2"><i class="fas fa-plus"></i> Добавить еще товар</button>
+            <div class="form-group" style="margin-top:20px;"><label><i class="fas fa-weight-hanging"></i> Примерный вес (кг) *</label><input type="number" id="orderWeight" step="0.1" placeholder="Вес в кг"></div>
+            <div class="form-group"><label><i class="fas fa-ship"></i> Тариф доставки</label><div class="radio-group"><label><input type="radio" name="deliveryType" value="auto" checked> 🚛 Авто (6-9 $/кг, 13-19 дней)</label><label><input type="radio" name="deliveryType" value="avia"> ✈️ Авиа (43 $/кг, 1-4 дня)</label></div></div>
+            <div class="form-group"><label><i class="fas fa-truck"></i> Доставка по России</label><div class="radio-group"><label><input type="radio" name="russiaDelivery" value="moscow" checked> 📍 Москва</label><label><input type="radio" name="russiaDelivery" value="russia"> 🗺️ Россия (из Москвы)</label></div></div>
+            <div class="form-group"><label><i class="fas fa-building"></i> ТК</label><select id="tkCompany"><option>СДЭК</option><option>ЖелДор</option><option>ПЭК</option><option>Энергия</option><option>MagicTrans</option><option>Kit</option><option>Байкал Сервис</option></select></div>
+            <div class="form-group"><label><i class="fas fa-box"></i> Упаковка</label><div class="radio-group"><label><input type="radio" name="packaging" value="обычная" checked> 📦 Обычная</label><label><input type="radio" name="packaging" value="уголок"> 🛡️ Уголок</label><label><input type="radio" name="packaging" value="обрешетка"> 🔲 Обрешетка</label></div></div>
+            <div class="form-group"><label><i class="fas fa-shield-alt"></i> Страховка (Китай)</label><div style="background:rgba(225,29,44,0.08);padding:10px;border-radius:16px;margin-bottom:10px;font-size:0.75rem;">⚠️ Без страховки при утере — компенсация 35 юаней/кг</div><div class="radio-group"><label><input type="radio" name="insuranceChina" value="no" checked> ❌ Без страховки</label><label><input type="radio"name="insuranceChina" value="yes"> ✅ Застраховать (+5%)</label></div></div>
+            <div class="form-group"><label><i class="fas fa-shield-alt"></i> Страховка (Россия)</label><div class="radio-group"><label><input type="radio" name="insuranceRussia" value="no" checked> ❌ Без страховки</label><label><input type="radio" name="insuranceRussia" value="yes"> ✅ Застраховать (+3%)</label></div></div>
+            <div id="deliveryPreview" style="background:rgba(225,29,44,0.08);padding:12px;border-radius:20px;margin:15px 0;text-align:center;"></div>
+            <button class="btn-primary" id="createOrderBtn" style="width:100%;"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+        </div>
+    </div>
+
+    <div id="my-orders" class="section"><div id="ordersList"></div></div>
+
+    <div id="chat" class="section">
+        <div class="chat-layout">
+            <div class="chat-users-list"><div class="chat-users-header"><i class="fas fa-users"></i> Пользователи</div><div id="chatUsersList"></div></div>
+            <div class="chat-messages-area"><div class="chat-messages-header" id="chatHeader">Выберите пользователя</div><div class="chat-messages-list" id="chatMessagesList"></div><div class="chat-input-area"><input type="text" id="chatInput" placeholder="Сообщение..."><label class="file-label" id="photoLabel"><i class="fas fa-camera"></i> Фото<input type="file" id="chatImage" accept="image/*" style="display:none;"></label><button class="btn-primary" id="sendChatMsgBtn">Отправить</button></div></div>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="section">
+        <div class="card"><h3><i class="fas fa-sliders-h"></i> Настройки чата</h3><div class="setting-item"><span><i class="fas fa-image"></i> Разрешить фото пользователям</span><label><input type="checkbox" id="allowPhotosToggle"> <span id="allowPhotosStatus">Включено</span></label></div></div>
+        <div class="card"><h3><i class="fas fa-credit-card"></i> Реквизиты для оплаты</h3><div id="rekvInfo" style="margin-bottom:10px;"></div><button class="btn-primary" id="editRekvBtn" style="width:100%;">✏️ Редактировать реквизиты</button></div>
+        
+        <!-- Памятка по ролям (только для суперадмина) -->
+        <div id="rolesInfoCard" class="card" style="display:none;">
+            <h3><i class="fas fa-graduation-cap"></i> Памятка: Возможности ролей</h3>
+            <div style="margin-top:15px;">
+                <div class="role-info-card"><strong>👑 Суперадмин</strong> — полный доступ ко всему: управление ролями, заказами, товарами, реквизитами, логами, удаление пользователей, настройки чата.</div>
+                <div class="role-info-card"><strong>🔴 Админ</strong> — управление заказами, товарами, удаление сообщений, просмотр всех заказов, входящие сообщения.</div>
+                <div class="role-info-card"><strong>💰 Бухгалтер</strong> — просмотр всех заказов, входящие сообщения.</div>
+                <div class="role-info-card"><strong>🟠 Менеджер</strong> — управление товарами, отправка фото, просмотр всех заказов.</div>
+                <div class="role-info-card"><strong>🔵 Модератор</strong> — удаление сообщений в чате, просмотр всех заказов.</div>
+                <div class="role-info-card"><strong>👤 Пользователь</strong> — оформление заказов, чат, просмотр своих заказов.</div>
+            </div>
+        </div>
+        
+        <div class="card"><h3><i class="fas fa-users"></i> Управление ролями</h3><div id="usersRolesList"></div></div>
+        <div class="card"><h3><i class="fas fa-tasks"></i> Все заказы</h3><div id="adminOrdersList"></div></div>
+        <div class="card"><h3><i class="fas fa-box"></i> Товары магазина</h3><div id="adminProductsList"></div><button class="btn-primary" id="adminAddProductBtn" style="margin-top:10px;"><i class="fas fa-plus"></i> Добавить товар</button></div>
+        <div class="card"><h3><i class="fas fa-history"></i> Логи действий</h3><div class="log-search"><input type="text" id="logSearchInput" placeholder="Поиск по логам..."></div><div id="logsList" style="max-height:300px;overflow-y:auto;"></div></div>
+        <div class="card"><h3><i class="fas fa-envelope"></i> Входящие сообщения</h3><div id="incomingMessages" style="max-height:300px;overflow-y:auto;"></div></div>
+    </div>
+</div>
+<footer>Close_Kai SHOP © 2024 | Выкуп товаров • Магазин • Доставка по России</footer>
+
+<script>
+    let currentUser = null, orders = [], users = [], products = [], cart = [], messages = [], logs = [];
+    let usdRate = 81.14, cnyRate = 11.73, allowPhotosForUsers = true;
+    let currentChatUser = null, productCounter = 1;
+    let tempProductImages = [];
+    let editingProductId = null;
+    let incomingMsgs = [];
+    
+    let paymentData = { cardNumber: "2200 3005 8910 3322", bank: "Райффайзен Банк", recipient: "ИП Демидов" };
+
+    const ORDER_STATUSES = ['🟡 Новый', '✅ Оплачен', '📦 В обработке', '🚛 Отправлен', '✅ Доставлен'];
+    const ROLES = { SUPERADMIN: 'superadmin', ADMIN: 'admin', ACCOUNTANT: 'accountant', MANAGER: 'manager', MODERATOR: 'moderator', USER: 'user' };
+    const ROLE_NAMES = { superadmin: '👑 Суперадмин', admin: '🔴 Админ', accountant: '💰 Бухгалтер', manager: '🟠 Менеджер', moderator: '🔵 Модератор', user: '👤 Пользователь' };
+    const ROLE_PERMISSIONS = {
+        superadmin: ['manage_roles', 'manage_orders', 'manage_products', 'manage_chat_settings', 'delete_messages', 'send_photos', 'view_all', 'view_logs', 'delete_users', 'edit_products', 'view_incoming', 'edit_rekv'],
+        admin: ['manage_orders', 'manage_products', 'delete_messages', 'send_photos', 'view_all', 'edit_products', 'view_incoming'],
+        accountant: ['view_all', 'view_incoming'],
+        manager: ['manage_products', 'send_photos', 'view_all', 'edit_products'],
+        moderator: ['delete_messages', 'view_all'],
+        user: []
+    };
+
+    function hasPermission(p) { if (!currentUser) return false; let perms = ROLE_PERMISSIONS[currentUser.role] || []; return perms.includes(p); }
+    function canSendPhoto() { if (!currentUser) return false; if (hasPermission('send_photos')) return true; return allowPhotosForUsers; }
+    function generateOrderNumber() { return 'H' + Math.floor(Math.random() * 90000000 + 10000000); }
+    function normalizePhone(phone) { let p = phone.trim(); if (p.startsWith('8')) p = '+7' + p.slice(1); if (!p.startsWith('+')) p = '+' + p; return p; }
+    function addLog(action, details) { let log = { id: Date.now(), user: currentUser?.phone || 'system', action, details, date: new Date().toLocaleString() }; logs.unshift(log); if (logs.length > 500) logs.pop(); localStorage.setItem('closekai_logs', JSON.stringify(logs)); renderLogs(); }
+    function addIncomingMessage(from, text, orderId) { let msg = { id: Date.now(), from, text, orderId, date: new Date().toLocaleString() }; incomingMsgs.unshift(msg); if (incomingMsgs.length > 100) incomingMsgs.pop(); localStorage.setItem('closekai_incoming', JSON.stringify(incomingMsgs)); renderIncomingMessages(); }
+
+    function loadData() {
+        orders = JSON.parse(localStorage.getItem('closekai_orders') || '[]');
+        users = JSON.parse(localStorage.getItem('closekai_users') || '[{"phone":"+79009240329","password":"Zhanna22$","role":"superadmin","orderNumber":"H00000001","fio":"Суперадмин"}]');
+        products = JSON.parse(localStorage.getItem('closekai_products') || '[]');
+        cart = JSON.parse(localStorage.getItem('closekai_cart') || '[]');
+        messages = JSON.parse(localStorage.getItem('closekai_messages') || '[]');
+        logs = JSON.parse(localStorage.getItem('closekai_logs') || '[]');
+        incomingMsgs = JSON.parse(localStorage.getItem('closekai_incoming') || '[]');
+        allowPhotosForUsers = localStorage.getItem('closekai_allow_photos') !== 'false';
+        let savedPayment = localStorage.getItem('closekai_payment');
+        if (savedPayment) paymentData = JSON.parse(savedPayment);
+        saveAll();
+    }
+    function saveAll() { localStorage.setItem('closekai_orders', JSON.stringify(orders)); localStorage.setItem('closekai_users', JSON.stringify(users)); localStorage.setItem('closekai_products', JSON.stringify(products)); localStorage.setItem('closekai_cart', JSON.stringify(cart)); localStorage.setItem('closekai_messages', JSON.stringify(messages)); localStorage.setItem('closekai_allow_photos', allowPhotosForUsers); localStorage.setItem('closekai_payment', JSON.stringify(paymentData)); updateCartCount(); }
+    function updateCartCount() { document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.qty, 0); }
+
+    async function updateRates() {
+        try { let res = await fetch('https://api.exchangerate-api.com/v4/latest/USD'); if (res.ok) { let d = await res.json(); if (d.rates.RUB) usdRate = d.rates.RUB; if (d.rates.CNY) cnyRate = d.rates.CNY; } } catch(e) { usdRate = 81.14; cnyRate = 11.73; }
+        document.getElementById('usdRate').innerText = usdRate.toFixed(2);
+        document.getElementById('cnyRate').innerText = cnyRate.toFixed(2);
+        updateDeliveryPreview();
+    }
+    function updateDeliveryPreview() { let w = parseFloat(document.getElementById('orderWeight')?.value); let t = document.querySelector('input[name="deliveryType"]:checked')?.value; if (w && w > 0 && t) { let r = t === 'auto' ? 7.5 : 43; let usd = w * r; document.getElementById('deliveryPreview').innerHTML = `🚚 Доставка: ${usd.toFixed(2)} $ ≈ ${(usd * usdRate).toFixed(0)} ₽`; } else document.getElementById('deliveryPreview').innerHTML = 'Введите вес для расчета доставки'; }
+
+    function updateProductStock(productId, quantity) {
+        let p = products.find(p => p.id === productId);
+        if (p && p.status === 'in_stock') {
+            p.quantity = (p.quantity || 1) - quantity;
+            if (p.quantity <= 0) { p.status = 'out_stock'; p.quantity = 0; }
+            saveAll();
+            renderProducts();
+            renderAdminProducts();
+        }
+    }
+
+    function checkStockBeforeOrder() {
+        for (let item of cart) {
+            let p = products.find(p => p.id === item.productId);
+            if (!p || p.status !== 'in_stock' || (p.quantity || 1) < item.qty) {
+                alert(`Товара "${item.name}" временно нет в наличии. Оформите заказ этого товара из-за рубежа через вкладку "Выкуп"`);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function renderProducts() {
+        let c = document.getElementById('productsGrid');
+        if (!products.length) { c.innerHTML = '<div class="card">Товаров пока нет</div>'; return; }
+        c.innerHTML = products.map(p => {
+            let imagesHtml = '';
+            if (p.images && p.images.length > 0) {
+                imagesHtml = `<div class="product-images-multi">${p.images.slice(0, 3).map(img => `<img src="${img}" onclick="window.open(this.src)">`).join('')}${p.images.length > 3 ? `<span>+${p.images.length-3}</span>` : ''}</div>`;
+            } else {
+                imagesHtml = `<img src="${p.image || 'https://via.placeholder.com/280x200?text=Нет+фото'}" class="product-image" onerror="this.src='https://via.placeholder.com/280x200?text=Нет+фото'">`;
+            }
+            let stockText = p.status === 'in_stock' ? `✅ В наличии: ${p.quantity || 1} шт.` : '❌ Нет в наличии';
+            let disabled = p.status !== 'in_stock';
+            return `<div class="product-card">${imagesHtml}<div class="product-title">${escapeHtml(p.name)}${p.size ? ` (${p.size})` : ''}</div><div class="product-price">${p.price.toLocaleString()} ₽</div><div class="product-stock ${p.status === 'in_stock' ? 'in-stock' : 'out-stock'}">${stockText}</div><div class="product-actions"><button class="btn btn-primary" onclick="addToCart(${p.id})" ${disabled ? 'disabled style="opacity:0.5;"' : ''}>🛒 В корзину</button><button class="btn btn-chat" onclick="askAboutProduct(${p.id}, '${escapeHtml(p.name)}')">💬 Спросить</button></div></div>`;
+        }).join('');
+    }
+    
+    window.askAboutProduct = function(id, name) { if (!currentUser) { alert('Войдите в аккаунт'); document.getElementById('openLoginBtn').click(); return; } switchPage('chat'); document.getElementById('chatInput').value = `❓ Вопрос по товару: "${name}"\nПользователь: ${currentUser.phone}\n`; document.getElementById('chatInput').focus(); };
+    window.addToCart = function(id) { let p = products.find(p => p.id === id); if (p && p.status === 'in_stock') { let ex = cart.find(i => i.productId === id); if (ex) ex.qty++; else cart.push({ productId: id, name: p.name, price: p.price, qty: 1 }); saveAll(); alert('Товар добавлен в корзину!'); addLog('add_to_cart', `Добавил товар ${p.name}`); } else alert('Товар отсутствует'); };
+    function renderCart() { let c = document.getElementById('cartItems'); if (!cart.length) { c.innerHTML = '<div style="padding:30px;text-align:center;">🛒 Корзина пуста</div>'; document.getElementById('cartTotal').innerHTML = ''; return; } c.innerHTML = cart.map((i, idx) => `<div class="cart-item"><div><strong>${i.name}</strong><br>${i.price} ₽</div><div><button class="btn-small" onclick="updateQty(${idx},-1)">-</button> ${i.qty} <button class="btn-small" onclick="updateQty(${idx},1)">+</button> <button class="btn-small" onclick="removeItem(${idx})">🗑</button></div></div>`).join(''); let total = cart.reduce((s,i)=>s+(i.price*i.qty),0); document.getElementById('cartTotal').innerHTML = `💰 Итого: ${total.toLocaleString()} ₽`; }
+    window.updateQty = function(idx, d) { if (cart[idx]) { cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx,1); saveAll(); renderCart(); } };
+    window.removeItem = function(idx) { cart.splice(idx,1); saveAll(); renderCart(); };
+
+    function renderMyOrders() {
+        let c = document.getElementById('ordersList');
+        if (!currentUser) { c.innerHTML = '<div class="card">🔒 Войдите для просмотра заказов</div>'; return; }
+        let uo = orders.filter(o => o.userId === currentUser.phone);
+        if (!uo.length) { c.innerHTML = '<div class="card">📭 У вас пока нет заказов</div>'; return; }
+        c.innerHTML = uo.map(o => `<div class="order-card"><div style="display:flex;justify-content:space-between;"><span class="order-id">📦 ${o.orderNumber}</span><span class="status-badge">${ORDER_STATUSES[o.status] || '🟡 Новый'}</span></div><div>${o.items ? o.items.map(i=>`${i.name} x${i.qty}`).join(', ') : (o.products?.map(p=>p.link?.substring(0,40)).join(', ')||'Товары')}</div><div>📍 ${o.city}, ${o.address}</div><div class="price-tag">💰 ${o.total?.toLocaleString() || '0'} ₽</div><div>📅 ${o.date}</div>${o.status !== 1 ? `<button class="btn-primary" onclick="openPayment(${o.id})" style="margin-top:10px;">💳 Оплатить</button>` : '<div style="margin-top:10px; color:var(--green);">✅ Оплачено</div>'}</div>`).join('');
+    }
+    
+    function updatePaymentDisplay() {
+        document.getElementById('paymentCardNumber').innerText = paymentData.cardNumber;
+        document.getElementById('paymentBank').innerText = paymentData.bank;
+        document.getElementById('paymentRecipient').innerText = `Получатель: ${paymentData.recipient}`;
+        let rekvDiv = document.getElementById('rekvInfo');
+        if (rekvDiv) rekvDiv.innerHTML = `<div class="payment-card" style="padding:15px;"><div class="payment-card-number">${paymentData.cardNumber}</div><p>${paymentData.bank}</p><p>${paymentData.recipient}</p></div>`;
+    }
+    
+    window.openPayment = function(orderId) { updatePaymentDisplay(); document.getElementById('paymentModal').classList.add('active'); window.pendingOrderId = orderId; };
+    document.getElementById('copyCardBtn')?.addEventListener('click', () => { navigator.clipboard.writeText(paymentData.cardNumber.replace(/\s/g, '')); alert('Номер карты скопирован!'); });
+    document.getElementById('confirmPaymentBtn')?.addEventListener('click', () => {
+        document.getElementById('paymentModal').classList.remove('active');
+        if (window.pendingOrderId) {
+            let order = orders.find(o => o.id === window.pendingOrderId);
+            if (order && order.status !== 1) { order.status = 1; saveAll(); renderMyOrders(); renderAdminOrders(); addLog('payment', `Оплачен заказ ${order.orderNumber}`); alert('Спасибо за оплату! Заказ передан в обработку.'); }
+            window.pendingOrderId = null;
+        }
+    });
+
+    function renderAdminOrders() { let c = document.getElementById('adminOrdersList'); if (!c || !hasPermission('view_all')) return; if (!orders.length) { c.innerHTML = '<div>📭 Нет заказов</div>'; return; } c.innerHTML = orders.map(o => `<div class="order-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><span>📦 ${o.orderNumber} | 👤 ${o.userId}</span>${hasPermission('manage_orders') ? `<select onchange="changeStatus(${o.id},this.value)">${ORDER_STATUSES.map((s,i)=>`<option ${o.status===i?'selected':''} value="${i}">${s}</option>`).join('')}</select>` : `<span>${ORDER_STATUSES[o.status]}</span>`}</div><div>${o.items ? o.items.map(i=>`${i.name} x${i.qty}`).join(', ') : (o.products?.map(p=>p.link?.substring(0,40)).join(', ')||'Товары')}</div><div>📍 ${o.city}, ${o.address}</div><div>💰 ${o.total?.toLocaleString() || '0'} ₽</div>${hasPermission('manage_orders') ? `<button class="btn-small" onclick="deleteOrder(${o.id})">🗑 Удалить</button>` : ''}</div>`).join(''); }
+    
+    function renderAdminProducts() { let c = document.getElementById('adminProductsList'); if (!c) return; if (!products.length) { c.innerHTML = '<div>Нет товаров</div>'; return; } c.innerHTML = products.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;padding:12px;border-radius:20px;margin-bottom:10px;"><div><strong>${escapeHtml(p.name)}</strong><br>${p.price.toLocaleString()} ₽<br><span style="font-size:0.7rem;">${p.status === 'in_stock' ? `В наличии: ${p.quantity || 1} шт.` : 'Нет в наличии'}</span></div><div>${hasPermission('edit_products') ? `<button class="btn-small" onclick="editProduct(${p.id})">✏️ Ред.</button>` : ''}${hasPermission('manage_products') ? `<button class="btn-small" onclick="deleteProduct(${p.id})">🗑 Удалить</button>` : ''}</div></div>`).join(''); }
+    
+    window.editProduct = function(id) { let p = products.find(p => p.id === id); if (p) { editingProductId = id; document.getElementById('editProductName').value = p.name; document.getElementById('editProductSize').value = p.size || ''; document.getElementById('editProductPrice').value = p.price; document.getElementById('editProductStatus').value = p.status; document.getElementById('editProductQuantity').value = p.quantity || 1; document.getElementById('editProductModal').classList.add('active'); } };
+    document.getElementById('updateProductBtn')?.addEventListener('click', () => { let p = products.find(p => p.id === editingProductId); if (p) { p.name = document.getElementById('editProductName').value; p.size = document.getElementById('editProductSize').value; p.price = parseFloat(document.getElementById('editProductPrice').value); p.status = document.getElementById('editProductStatus').value; p.quantity = parseInt(document.getElementById('editProductQuantity').value); saveAll(); renderProducts(); renderAdminProducts(); addLog('edit_product', `Отредактировал товар ${p.name}`); document.getElementById('editProductModal').classList.remove('active'); } });
+    document.getElementById('cancelEditProductBtn')?.addEventListener('click', () => { document.getElementById('editProductModal').classList.remove('active'); });
+    
+    window.deleteProduct = function(id) { if (confirm('Удалить товар?')) { products = products.filter(p => p.id !== id); saveAll(); renderProducts(); renderAdminProducts(); addLog('delete_product', `Удалил товар`); } };
+    window.changeStatus = function(id, status) { let o = orders.find(o => o.id === id); if (o) { o.status = parseInt(status); saveAll(); renderAdminOrders(); renderMyOrders(); addLog('change_status', `Изменил статус заказа ${o.orderNumber}`); } };
+    window.deleteOrder = function(id) { if (confirm('Удалить заказ?')) { let o = orders.find(o => o.id === id); orders = orders.filter(o => o.id !== id); saveAll(); renderAdminOrders(); renderMyOrders(); addLog('delete_order', `Удалил заказ ${o?.orderNumber}`); } };
+    
+    function renderUsersRoles() { let c = document.getElementById('usersRolesList'); if (!c || !hasPermission('manage_roles')) return; c.innerHTML = users.map(u => `<div style="display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;padding:12px;border-radius:20px;margin-bottom:8px;"><div><i class="fas fa-user"></i> ${u.phone} ${u.fio ? `(${u.fio})` : ''}<span class="role-badge role-${u.role}">${ROLE_NAMES[u.role]}</span></div><div style="display:flex;gap:8px;">${hasPermission('manage_roles') ? `<select onchange="changeRole('${u.phone}',this.value)" ${currentUser.phone === u.phone ? 'disabled' : ''}>${Object.entries(ROLE_NAMES).map(([val,name])=>`<option ${u.role===val?'selected':''} value="${val}">${name}</option>`).join('')}</select>` : ''}${currentUser?.role === 'superadmin' && u.phone !== currentUser?.phone ? `<button class="btn-small" onclick="deleteUser('${u.phone}')">🗑 Удалить</button>` : ''}</div></div>`).join(''); }
+    window.deleteUser = function(phone) { if (currentUser?.role !== 'superadmin') { alert('Только суперадмин может удалять пользователей'); return; } if (confirm(`Удалить пользователя ${phone}?`)) { users = users.filter(u => u.phone !== phone); orders = orders.filter(o => o.userId !== phone); messages = messages.filter(m => !m.sender.includes(phone)); saveAll(); renderUsersRoles(); renderAdminOrders(); renderChatUsersList(); addLog('delete_user', `Удалил пользователя ${phone}`); alert('Пользователь удален'); } };
+    window.changeRole = function(phone, role) { let u = users.find(u => u.phone === phone); if (u) { u.role = role; saveAll(); renderUsersRoles(); if (currentUser?.phone === phone) { currentUser.role = role; updateUI(); } addLog('change_role', `Изменил роль ${phone} на ${role}`); } };
+    
+    function renderChatUsersList() { let c = document.getElementById('chatUsersList'); if (!c) return; let chatUsers = [...new Set(messages.map(m => m.sender.split(' (')[0]).concat(users.map(u => u.phone)))]; chatUsers = [...new Set(chatUsers)].filter(p => p !== currentUser?.phone); c.innerHTML = chatUsers.map(phone => { let user = users.find(u => u.phone === phone); return `<div class="chat-user-item ${currentChatUser === phone ? 'active' : ''}" onclick="selectChatUser('${phone}')"><div class="chat-user-name">${user?.fio || phone}</div><div class="chat-user-phone">${phone}</div></div>`; }).join(''); if (currentChatUser) loadChatMessages(currentChatUser); }
+    window.selectChatUser = function(phone) { currentChatUser = phone; renderChatUsersList(); loadChatMessages(phone); };
+    function loadChatMessages(phone) { let c = document.getElementById('chatMessagesList'); let h = document.getElementById('chatHeader'); let user = users.find(u => u.phone === phone); h.innerHTML = `<i class="fas fa-comment"></i> Чат с ${user?.fio || phone} (${phone})`; let msgs = messages.filter(m => m.sender.includes(phone) || (m.sender.includes(currentUser.phone) && m.recipient === phone)); c.innerHTML = msgs.map(m => `<div class="chat-message"><div class="message-meta"><span class="message-sender">${escapeHtml(m.sender)}</span><span>${m.date}</span></div><div class="message-text">${escapeHtml(m.text)}</div>${m.image ? `<img src="${m.image}" class="message-image" onclick="window.open(this.src)">` : ''}</div>`).join(''); c.scrollTop = c.scrollHeight; }
+    
+    function renderLogs() { let c = document.getElementById('logsList'); if (!c || !hasPermission('view_logs')) { if(c) c.innerHTML = '<div>Нет доступа к логам</div>'; return; } let search = document.getElementById('logSearchInput')?.value.toLowerCase() || ''; let filtered = logs.filter(l => l.action.toLowerCase().includes(search) || l.details.toLowerCase().includes(search) || l.user.toLowerCase().includes(search)); c.innerHTML = filtered.map(l => `<div class="log-item"><strong>${l.date}</strong> | ${l.user} | ${l.action} | ${l.details}</div>`).join(''); if(!filtered.length) c.innerHTML = '<div class="log-item">Логов не найдено</div>'; }
+    
+    function renderIncomingMessages() { let c = document.getElementById('incomingMessages'); if (!c || !hasPermission('view_incoming')) { if(c) c.innerHTML = '<div>Нет доступа</div>'; return; } c.innerHTML = incomingMsgs.map(m => `<div class="incoming-message"><strong>📨 От: ${m.from}</strong><br>${m.text}<br><small>${m.date}</small></div>`).join(''); if(!incomingMsgs.length) c.innerHTML = '<div>Нет сообщений</div>'; }
+    
+    function switchPage(pageId) { document.querySelectorAll('.section').forEach(p => p.classList.remove('active-section')); document.getElementById(pageId).classList.add('active-section'); document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); document.querySelector(`[data-section="${pageId}"]`).classList.add('active'); if (pageId === 'catalog') renderProducts(); if (pageId === 'my-orders') renderMyOrders(); if (pageId === 'chat') renderChatUsersList(); if (pageId === 'admin-panel') { renderAdminOrders(); renderAdminProducts(); renderUsersRoles(); renderLogs(); renderIncomingMessages(); updatePaymentDisplay(); } }
+    
+    function updateUI() { 
+        let auth = document.getElementById('authBlock'), userBlock = document.getElementById('userBlock'), adminBtn = document.getElementById('adminNavBtn'), adminAdd = document.getElementById('adminAddBtn'); 
+        let photoLabel = document.getElementById('photoLabel'); let rolesCard = document.getElementById('rolesInfoCard');
+        if (currentUser) { 
+            auth.style.display = 'none'; userBlock.style.display = 'flex'; document.getElementById('userPhone').innerText = currentUser.phone; 
+            document.getElementById('userRole').innerHTML = `<span class="role-badge role-${currentUser.role}">${ROLE_NAMES[currentUser.role]}</span>`; 
+            let showAdmin = hasPermission('view_all'); adminBtn.style.display = showAdmin ? 'inline-flex' : 'none'; 
+            if (adminAdd) adminAdd.style.display = hasPermission('manage_products') ? 'block' : 'none'; 
+            if (photoLabel) photoLabel.style.display = canSendPhoto() ? 'flex' : 'none'; 
+            document.getElementById('allowPhotosToggle').checked = allowPhotosForUsers; 
+            document.getElementById('allowPhotosStatus').innerText = allowPhotosForUsers ? '✅ Включено' : '❌ Выключено'; 
+            renderAdminOrders(); renderAdminProducts(); renderUsersRoles(); renderLogs(); renderIncomingMessages(); updatePaymentDisplay();
+            if (currentUser.role === 'superadmin' && rolesCard) rolesCard.style.display = 'block';
+            else if (rolesCard) rolesCard.style.display = 'none';
+        } else { 
+            auth.style.display = 'block'; userBlock.style.display = 'none'; adminBtn.style.display = 'none'; 
+            if (adminAdd) adminAdd.style.display = 'none'; if (photoLabel) photoLabel.style.display = 'none'; 
+            if (rolesCard) rolesCard.style.display = 'none';
+        } 
+        renderMyOrders(); 
+    }
+    function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+
+    document.getElementById('productImagesInput')?.addEventListener('change', function(e) {
+        let files = Array.from(e.target.files);
+        tempProductImages = [];
+        let preview = document.getElementById('productImagesPreview');
+        preview.innerHTML = '';
+        files.forEach(file => {
+            let reader = new FileReader();
+            reader.onload = function(ev) {
+                tempProductImages.push(ev.target.result);
+                let div = document.createElement('div');
+                div.className = 'image-preview-item';
+                div.innerHTML = `<img src="${ev.target.result}"><div class="remove-image-btn" onclick="this.parentElement.remove(); tempProductImages = tempProductImages.filter(img => img !== '${ev.target.result}')">×</div>`;
+                preview.appendChild(div);
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadData(); let saved = localStorage.getItem('closekai_session'); if (saved) { let sess = JSON.parse(saved); let user = users.find(u => u.phone === sess.phone); if (user) currentUser = user; } updateUI(); updateRates(); setInterval(updateRates, 300000);
+        document.getElementById('orderWeight')?.addEventListener('input', updateDeliveryPreview);
+        document.querySelectorAll('input[name="deliveryType"]').forEach(r => r.addEventListener('change', updateDeliveryPreview));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { let p = btn.getAttribute('data-section'); if (p) switchPage(p); }));
+        document.getElementById('goToCatalogBtn')?.addEventListener('click', () => switchPage('catalog'));
+        document.getElementById('heroOrderBtn')?.addEventListener('click', () => switchPage('new-order'));
+        
+        let loginModal = document.getElementById('loginModal'), cartModal = document.getElementById('cartModal'), checkoutModal = document.getElementById('checkoutModal'), addModal = document.getElementById('addProductModal'), rekvModal = document.getElementById('editRekvModal');
+        
+        document.getElementById('openLoginBtn').onclick = () => loginModal.classList.add('active');
+        document.getElementById('cartBtn').onclick = () => { renderCart(); cartModal.classList.add('active'); };
+        document.querySelectorAll('.close-cart, .modal .close').forEach(el => el && (el.onclick = () => { cartModal.classList.remove('active'); checkoutModal.classList.remove('active'); }));
+        window.onclick = (e) => { if (e.target === loginModal) loginModal.classList.remove('active'); if (e.target === cartModal) cartModal.classList.remove('active'); if (e.target === checkoutModal) checkoutModal.classList.remove('active'); if (e.target === addModal) addModal.classList.remove('active'); if (e.target === document.getElementById('paymentModal')) document.getElementById('paymentModal').classList.remove('active'); if (e.target === document.getElementById('editProductModal')) document.getElementById('editProductModal').classList.remove('active'); if (e.target === rekvModal) rekvModal.classList.remove('active'); };
+        
+        document.getElementById('doLoginBtn').onclick = () => { let phone = normalizePhone(document.getElementById('loginPhone').value.trim()), pass = document.getElementById('loginPassword').value; let user = users.find(u => u.phone === phone && u.password === pass); if (user) { currentUser = user; localStorage.setItem('closekai_session', JSON.stringify({ phone })); updateUI(); loginModal.classList.remove('active'); document.getElementById('loginError').innerText = ''; addLog('login', `Вход в систему`); } else document.getElementById('loginError').innerText = 'Неверный телефон или пароль'; };
+        document.getElementById('showRegisterBtn').onclick = () => { let phone = normalizePhone(document.getElementById('loginPhone').value.trim()), pass = document.getElementById('loginPassword').value; if (!phone || pass.length < 4) { document.getElementById('loginError').innerText = 'Введите телефон и пароль (мин. 4 символа)'; return; } if (users.find(u => u.phone === phone)) { document.getElementById('loginError').innerText = 'Пользователь уже существует'; return; } users.push({ phone, password: pass, role: ROLES.USER, orderNumber: generateOrderNumber(), fio: '' }); saveAll(); addLog('register', `Регистрация нового пользователя ${phone}`); alert('Регистрация успешна! Теперь войдите.'); };
+        document.getElementById('logoutBtn').onclick = () => { addLog('logout', `Выход из системы`); currentUser = null; localStorage.removeItem('closekai_session'); updateUI(); };
+        
+        document.getElementById('checkoutBtn').onclick = () => { if (!cart.length) { alert('Корзина пуста'); return; } if (!checkStockBeforeOrder()) return; checkoutModal.classList.add('active'); };
+        document.getElementById('submitOrderBtn').onclick = () => { let fio = document.getElementById('checkoutFio').value.trim(), phone = normalizePhone(document.getElementById('checkoutPhone').value.trim()), city = document.getElementById('checkoutCity').value.trim(), address = document.getElementById('checkoutAddress').value.trim(), tg = document.getElementById('checkoutTg').value.trim(), pass = document.getElementById('checkoutPassword').value; if (!fio || !phone || !city || !address) { alert('Заполните все поля'); return; } let user = users.find(u => u.phone === phone); if (!user && pass.length >= 4) { users.push({ phone, password: pass, role: ROLES.USER, orderNumber: generateOrderNumber(), fio }); saveAll(); } else if (user && !user.fio) { user.fio = fio; saveAll(); } let orderItems = cart.map(i => ({ name: i.name, price: i.price, qty: i.qty, productId: i.productId })); let total = orderItems.reduce((s,i)=>s+(i.price*i.qty),0); let newOrder = { id: Date.now(), orderNumber: generateOrderNumber(), userId: phone, fio, phone, tg, city, address, items: orderItems, total, status: 0, date: new Date().toLocaleString() }; orders.unshift(newOrder); for (let item of orderItems) { updateProductStock(item.productId, item.qty); } cart = []; saveAll(); checkoutModal.classList.remove('active'); cartModal.classList.remove('active'); alert('✅ Заказ оформлен! Для оплаты перейдите в раздел "Мои заказы"'); addLog('create_order', `Создан заказ ${newOrder.orderNumber} от ${phone}`); if (loginUser(phone, pass)) { currentUser = loginUser(phone, pass); localStorage.setItem('closekai_session', JSON.stringify({ phone })); updateUI(); } switchPage('my-orders'); };
+        
+        document.getElementById('addProductBtn2').onclick = () => { let container = document.getElementById('productsContainer'); let idx = productCounter++; let div = document.createElement('div'); div.className = 'product-item'; div.setAttribute('data-index', idx); div.innerHTML = `<div class="product-header"><span>Товар #${idx+1}</span><button class="remove-product" onclick="this.parentElement.parentElement.remove()">🗑</button></div><textarea class="product-link" rows="2" placeholder="Ссылка на товар *"></textarea><input class="product-size" placeholder="Размер"><input class="product-comment" placeholder="Комментарий">`; container.appendChild(div); };
+        document.getElementById('createOrderBtn').onclick = () => { let fio = document.getElementById('orderFio').value.trim(), phone = normalizePhone(document.getElementById('orderPhone').value.trim()), city = document.getElementById('orderCity').value.trim(), address = document.getElementById('orderAddress').value.trim(), tg = document.getElementById('orderTg').value.trim(), pass = document.getElementById('orderPassword').value, weight = parseFloat(document.getElementById('orderWeight').value); let productsList = []; document.querySelectorAll('.product-item').forEach(item => { let link = item.querySelector('.product-link').value.trim(); if (link) productsList.push({ link, size: item.querySelector('.product-size').value, comment: item.querySelector('.product-comment').value }); }); if (!fio || !phone || !city || !address || !pass || !productsList.length || !weight) { alert('Заполните все обязательные поля'); return; } if (pass.length < 4) { alert('Пароль минимум 4 символа'); return; } let user = users.find(u => u.phone === phone); if (!user) { users.push({ phone, password: pass, role: ROLES.USER, orderNumber: generateOrderNumber(), fio }); saveAll(); } else if (!user.fio) { user.fio = fio; saveAll(); } let deliveryType = document.querySelector('input[name="deliveryType"]:checked').value; let russiaDelivery = document.querySelector('input[name="russiaDelivery"]:checked').value; let tkCompany = document.getElementById('tkCompany').value; let packaging = document.querySelector('input[name="packaging"]:checked').value; let insuranceChina = document.querySelector('input[name="insuranceChina"]:checked').value; let insuranceRussia = document.querySelector('input[name="insuranceRussia"]:checked').value; let newOrder = { id: Date.now(), orderNumber: generateOrderNumber(), userId: phone, fio, phone, tg, city, address, products: productsList, deliveryType, russiaDelivery, tkCompany, packaging, insuranceChina, insuranceRussia, weight, total: null, status: 0, date: new Date().toLocaleString() }; orders.unshift(newOrder); saveAll(); alert('✅ Заявка отправлена! Менеджер свяжется с вами.'); addLog('create_purchase', `Создана заявка на выкуп ${newOrder.orderNumber} от ${phone}`); if (loginUser(phone, pass)) { currentUser = loginUser(phone, pass); localStorage.setItem('closekai_session', JSON.stringify({ phone })); updateUI(); } switchPage('my-orders'); };
+        
+        document.getElementById('addProductBtn')?.addEventListener('click', () => { tempProductImages = []; document.getElementById('productImagesPreview').innerHTML = ''; document.getElementById('productImagesInput').value = ''; addModal.classList.add('active'); });
+        document.getElementById('adminAddProductBtn')?.addEventListener('click', () => { tempProductImages = []; document.getElementById('productImagesPreview').innerHTML = ''; document.getElementById('productImagesInput').value = ''; addModal.classList.add('active'); });
+        document.getElementById('saveProductBtn').onclick = () => { let name = document.getElementById('productName').value.trim(), size = document.getElementById('productSize').value.trim(), price = parseFloat(document.getElementById('productPrice').value), status = document.getElementById('productStatus').value, quantity = parseInt(document.getElementById('productQuantity').value) || 1; if (!name || !price) { alert('Заполните название и цену'); return; } products.push({ id: Date.now(), name, size, images: [...tempProductImages], price, status, quantity }); saveAll(); renderProducts(); renderAdminProducts(); addModal.classList.remove('active'); addLog('add_product', `Добавил товар ${name} за ${price}₽`); document.getElementById('productName').value = ''; document.getElementById('productSize').value = ''; document.getElementById('productPrice').value = ''; document.getElementById('productQuantity').value = 1; document.getElementById('productImagesPreview').innerHTML = ''; tempProductImages = []; };
+        document.getElementById('cancelProductBtn').onclick = () => { addModal.classList.remove('active'); tempProductImages = []; document.getElementById('productImagesPreview').innerHTML = ''; };
+        document.getElementById('logSearchInput')?.addEventListener('input', () => renderLogs());
+        
+        document.getElementById('editRekvBtn')?.addEventListener('click', () => {
+            if (hasPermission('edit_rekv')) {
+                document.getElementById('rekvCardNumber').value = paymentData.cardNumber;
+                document.getElementById('rekvBank').value = paymentData.bank;
+                document.getElementById('rekvRecipient').value = paymentData.recipient;
+                rekvModal.classList.add('active');
+            } else alert('Нет прав для редактирования реквизитов');
+        });
+        document.getElementById('saveRekvBtn')?.addEventListener('click', () => {
+            paymentData.cardNumber = document.getElementById('rekvCardNumber').value;
+            paymentData.bank = document.getElementById('rekvBank').value;
+            paymentData.recipient = document.getElementById('rekvRecipient').value;
+            localStorage.setItem('closekai_payment', JSON.stringify(paymentData));
+            updatePaymentDisplay();
+            rekvModal.classList.remove('active');
+            addLog('edit_rekv', `Изменил реквизиты оплаты`);
+            alert('Реквизиты сохранены!');
+        });
+        document.getElementById('cancelRekvBtn')?.addEventListener('click', () => rekvModal.classList.remove('active'));
+        
+        function loginUser(phone, pass) { return users.find(u => u.phone === phone && u.password === pass); }
+    });
+</script>
+</body>
+</html>
